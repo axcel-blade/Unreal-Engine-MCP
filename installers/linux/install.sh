@@ -17,6 +17,7 @@ fi
 
 cd "$ROOT"
 uv sync
+uv run python scripts/register_clients.py </dev/null
 
 echo "Python MCP server synced."
 echo "Plugin compile is Windows-primary. On Windows:"

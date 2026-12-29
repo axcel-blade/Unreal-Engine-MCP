@@ -15,6 +15,8 @@ Production-oriented **Model Context Protocol (MCP)** integration for **Unreal En
 
 This project is **not** affiliated with Epic Games.
 
+> **macOS is not tested in Unreal Engine.** The server, its tests and the installer run on macOS in CI. See the [test report](docs/TEST_REPORT.md).
+
 ## Features
 
 - MCP stdio server + Unreal Editor C++ plugin TCP bridge (localhost by default)
@@ -42,7 +44,7 @@ See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for honest co
 - [uv](https://docs.astral.sh/uv/) (required)
 - Python 3.11+
 - Unreal Engine 5.3+ with **Editor Scripting Utilities**
-- Windows 10/11 (primary); Visual Studio 2022 or Rider to compile the plugin
+- To compile the plugin: Visual Studio 2022 or Rider on Windows 10/11, or Xcode on macOS
 
 ## Quick start
 
@@ -98,7 +100,7 @@ Smoke test:
 uv run python scripts/test_connection.py
 ```
 
-More client samples: [config/mcp_clients/](config/mcp_clients/). Full install guide: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+More client samples: [docs/CLIENTS.md](docs/CLIENTS.md). Full install guide: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ## Documentation
 
@@ -106,6 +108,7 @@ More client samples: [config/mcp_clients/](config/mcp_clients/). Full install gu
 |----------|---------|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design |
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Install & MCP client setup |
+| [docs/CLIENTS.md](docs/CLIENTS.md) | Client configs for Windows and macOS |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Config & environment |
 | [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) | First workflow |
 | [docs/COMMUNICATION_PROTOCOL.md](docs/COMMUNICATION_PROTOCOL.md) | Wire protocol |
@@ -116,6 +119,8 @@ More client samples: [config/mcp_clients/](config/mcp_clients/). Full install gu
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common failures |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Developer guide |
 | [docs/TESTING.md](docs/TESTING.md) | Test strategy |
+| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | What was tested, and where |
+| [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | What it cannot do |
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | Engine / client compatibility |
 | [docs/GIT_FLOW.md](docs/GIT_FLOW.md) | Branching model |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Engineering decision log |
@@ -153,7 +158,8 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md) · [docs/GIT_FLOW.md](docs/GIT_FLOW.
 
 | Workflow | When | What |
 |----------|------|------|
-| [CI](.github/workflows/ci.yml) | Push/PR on Git Flow branches | uv lint, pytest (3.11–3.13), plugin layout check |
+| [CI](.github/workflows/ci.yml) | Push/PR on Git Flow branches | uv lint, pytest (3.11–3.13) on Linux, Windows and macOS, plugin layout check |
+| [Installer](.github/workflows/installer.yml) | Push/PR touching the installers | Install, update and uninstall on Windows and macOS |
 | [Pages](.github/workflows/pages.yml) | Push to `develop`/`main` touching `site/**`, or manual | Build Astro site; deploy GitHub Pages from `main` only |
 | [Release](.github/workflows/release.yml) | Manual dispatch (from `main`) | Version bump, CHANGELOG, tag `v*`, GitHub Release, dispatch CD |
 | [CD](.github/workflows/cd.yml) | Tag `v*` / Release dispatch | Build wheels, pack plugin zip, attach assets, optional PyPI, refresh Pages |

@@ -22,13 +22,13 @@ If you still see the dialog (older plugin install):
 ## Bridge never listens after opening the project
 
 - Confirm Output Log contains `UnrealEngineMCP bridge listening on 127.0.0.1:55557`.
-- Ensure `Plugins/UnrealEngineMCP/Binaries/` contains `UnrealEditor-UnrealEngineMCP.dll` built for your engine.
+- Ensure `Plugins/UnrealEngineMCP/Binaries/` contains `UnrealEditor-UnrealEngineMCP.dll` (`.dylib` on macOS) built for your engine.
 - Close Live Coding / the Editor before a clean rebuild if the module lock blocks compilation.
 
 ## Plugin not compiling
 
 - Enable **Editor Scripting Utilities**.
-- Confirm Visual Studio 2022 C++ workload (or Rider).
+- Windows: confirm the Visual Studio 2022 C++ workload (or Rider). macOS: confirm that Xcode is installed and was opened once.
 - Delete `Intermediate/` / `Binaries/` under the plugin and rebuild.
 - Ensure the plugin lives at `<Project>/Plugins/UnrealEngineMCP/`.
 
@@ -37,6 +37,10 @@ If you still see the dialog (older plugin install):
 - PowerShell scripts must be **UTF-8 without BOM**. Prefer the published Pages URL, not a re-saved copy with a BOM.
 - Require Git + network access to GitHub and `astral.sh` (for uv).
 - Override install location with `UE_MCP_HOME`; branch with `UE_MCP_BRANCH`.
+
+## The client says `uv` is not found (macOS)
+
+Use the full path of `uv` ([CLIENTS.md](CLIENTS.md#macos-uv-is-not-found)).
 
 ## Pages / install site 404
 

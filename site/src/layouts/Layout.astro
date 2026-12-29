@@ -1,4 +1,8 @@
 ---
+import "../styles/home.css";
+import "../styles/docs.css";
+import { href, REPO, VERSION } from "../lib/docs";
+
 interface Props {
   title?: string;
   description?: string;
@@ -10,10 +14,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const repo = "https://github.com/axcel-blade/Unreal-Engine-MCP";
-const docs = `${repo}/blob/develop/docs`;
-const version = "1.0.4";
+const fullTitle = title === "Unreal Engine MCP" ? title : `${title} · Unreal Engine MCP`;
 ---
 
 <!doctype html>
@@ -24,12 +25,13 @@ const version = "1.0.4";
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonical} />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
+    <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="topbar">
-      <a class="brand" href={`${base}/`}>
+      <a class="brand" href={href("/")}>
         <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
           <rect width="32" height="32" rx="7" fill="currentColor"></rect>
           <path
@@ -39,18 +41,19 @@ const version = "1.0.4";
         Unreal Engine MCP
       </a>
       <nav aria-label="Main">
-        <a href={`${base}/#install`}>Install</a>
-        <a href={`${docs}/MCP_TOOLS.md`}>Tools</a>
-        <a href={`${docs}/INSTALLATION.md`}>Docs</a>
-        <a href={`${repo}/releases/latest`} class="pill">v{version}</a>
-        <a href={repo} aria-label="GitHub repository">GitHub</a>
+        <a href={href("/#install")}>Install</a>
+        <a href={href("/#uninstall")}>Uninstall</a>
+        <a href={href("/docs/mcp-tools/")}>Tools</a>
+        <a href={href("/docs/")}>Docs</a>
+        <a href={`${REPO}/releases/latest`} class="pill">v{VERSION}</a>
+        <a href={REPO} aria-label="GitHub repository">GitHub</a>
       </nav>
     </header>
     <main id="main">
       <slot />
     </main>
     <footer class="footer">
-      <span>Unreal Engine MCP v{version} · MIT License</span>
+      <span>Unreal Engine MCP v{VERSION} · MIT License</span>
       <span>Not affiliated with Epic Games. Unreal and Unreal Engine are trademarks of Epic Games, Inc.</span>
     </footer>
   </body>

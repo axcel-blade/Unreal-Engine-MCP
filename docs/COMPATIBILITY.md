@@ -3,7 +3,7 @@
 | Component | Support |
 |---|---|
 | Unreal Engine | 5.3+ target (source plugin; rebuild per Editor); verified on **UE 5.8**; `.uplugin` omits `EngineVersion` to avoid mismatch dialogs on 5.4+ |
-| Platforms | Windows primary; plugin descriptors allow Mac/Linux |
+| Platforms | Windows and macOS. macOS is not tested in Unreal Engine ([TEST_REPORT.md](TEST_REPORT.md)). The plugin descriptor also allows Linux |
 | MCP clients | Any STDIO MCP client |
 | Python | 3.11+ |
 

@@ -97,6 +97,7 @@ else
 fi
 
 uv sync
+uv run python scripts/register_clients.py </dev/null
 
 echo ""
 echo "Next steps:"

@@ -1,14 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import "../styles/home.css";
+import { href, REPO } from "../lib/docs";
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const repo = "https://github.com/axcel-blade/Unreal-Engine-MCP";
-const docs = `${repo}/blob/develop/docs`;
-
-const winCmd = `irm https://axcel-blade.github.io/Unreal-Engine-MCP/install.ps1 | iex`;
-const unixCmd = `curl -LsSf https://axcel-blade.github.io/Unreal-Engine-MCP/install.sh | sh`;
+const site = "https://axcel-blade.github.io/Unreal-Engine-MCP";
+const winCmd = `irm ${site}/install.ps1 | iex`;
+const unixCmd = `curl -LsSf ${site}/install.sh | sh`;
 const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\To\\YourProject.uproject"`;
+const winRemove = `& ([scriptblock]::Create((irm ${site}/install.ps1))) -Uninstall`;
+const macRemove = `curl -LsSf ${site}/install.sh | sh -s -- --uninstall`;
 ---
 
 <Layout>
@@ -22,8 +21,8 @@ const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\
     </p>
     <div class="cta">
       <a class="btn primary" href="#install">Install</a>
-      <a class="btn" href={`${docs}/MCP_TOOLS.md`}>Browse 280 tools</a>
-      <a class="btn" href={repo}>View on GitHub</a>
+      <a class="btn" href={href("/docs/mcp-tools/")}>Browse 280 tools</a>
+      <a class="btn" href={REPO}>View on GitHub</a>
     </div>
   </section>
 
@@ -33,6 +32,11 @@ const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\
       <div class="card">
         <h3>Windows</h3>
         <p>PowerShell. Installs uv, clones the repo and syncs the MCP server's dependencies.</p>
+        <ol class="steps">
+          <li>Press <kbd>Win</kbd>+<kbd>R</kbd>, type <strong>powershell</strong> and press <kbd>Enter</kbd> (no admin needed).</li>
+          <li>Click <strong>Copy</strong> below, then paste into PowerShell with a right-click or <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+          <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
+        </ol>
         <div class="cmd">
           <code>{winCmd}</code>
           <button class="copy" type="button" data-copy={winCmd}>Copy</button>
@@ -40,7 +44,12 @@ const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\
       </div>
       <div class="card">
         <h3>macOS / Linux</h3>
-        <p>Terminal. Installs uv and the Python MCP server. Editor plugin builds are Windows-first.</p>
+        <p>Terminal. Installs uv and the Python MCP server. The plugin is not tested in Unreal Engine on a Mac.</p>
+        <ol class="steps">
+          <li>Press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type <strong>Terminal</strong> and press <kbd>Enter</kbd>.</li>
+          <li>Click <strong>Copy</strong> below, then paste into Terminal with <kbd>Cmd</kbd>+<kbd>V</kbd>.</li>
+          <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
+        </ol>
         <div class="cmd">
           <code>{unixCmd}</code>
           <button class="copy" type="button" data-copy={unixCmd}>Copy</button>
@@ -48,15 +57,15 @@ const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\
       </div>
     </div>
     <p class="note">
-      Scripts: <a href={`${base}/install.ps1`}>install.ps1</a>,
-      <a href={`${base}/install.sh`}>install.sh</a>.
-      <a href={`${docs}/INSTALLATION.md`}>Details</a>.
+      Scripts: <a href={href("/install.ps1")}>install.ps1</a>,
+      <a href={href("/install.sh")}>install.sh</a>.
+      <a href={href("/docs/installation/")}>Details</a>.
     </p>
     <div class="card" style="margin-top: 14px;">
       <h3>After install</h3>
       <ol class="steps">
         <li>
-          Add the editor plugin to your project from the clone:
+          Add the editor plugin to your project from the clone. On macOS use your own path, such as <code>/Users/you/MyProject/MyProject.uproject</code>:
           <div class="cmd">
             <code>{pluginCmd}</code>
             <button class="copy" type="button" data-copy={pluginCmd}>Copy</button>
@@ -67,6 +76,32 @@ const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\
         <li>Fully quit and reopen your MCP client.</li>
       </ol>
     </div>
+  </section>
+
+  <section class="section" id="uninstall" aria-labelledby="uninstall-h">
+    <h2 id="uninstall-h">Uninstall</h2>
+    <p class="note">Quit your AI clients first. This removes the server and its entries in your AI clients. The plugin stays in your Unreal projects: delete <code>Plugins/UnrealEngineMCP</code> in each one.</p>
+    <div class="install">
+      <div class="card">
+        <h3>Windows</h3>
+        <ol class="steps">
+          <li>Press <kbd>Win</kbd>+<kbd>R</kbd>, type <strong>powershell</strong> and press <kbd>Enter</kbd> (no admin needed).</li>
+          <li>Click <strong>Copy</strong> below, then paste into PowerShell with a right-click or <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+          <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
+        </ol>
+        <div class="cmd"><code>{winRemove}</code><button class="copy" type="button" data-copy={winRemove}>Copy</button></div>
+      </div>
+      <div class="card">
+        <h3>macOS / Linux</h3>
+        <ol class="steps">
+          <li>Press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type <strong>Terminal</strong> and press <kbd>Enter</kbd>.</li>
+          <li>Click <strong>Copy</strong> below, then paste into Terminal with <kbd>Cmd</kbd>+<kbd>V</kbd>.</li>
+          <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
+        </ol>
+        <div class="cmd"><code>{macRemove}</code><button class="copy" type="button" data-copy={macRemove}>Copy</button></div>
+      </div>
+    </div>
+    <p class="note">What is kept and custom folders: <a href={href("/docs/installation/#uninstall")}>uninstall guide</a>.</p>
   </section>
 
   <section class="section" aria-labelledby="what-h">
@@ -112,10 +147,10 @@ const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\
       <li>The assistant reads back the result and refines.</li>
     </ol>
     <p class="note">
-      Details: <a href={`${docs}/ARCHITECTURE.md`}>architecture</a>,
-      <a href={`${docs}/CONFIGURATION.md`}>configuration</a>,
-      <a href={`${docs}/TROUBLESHOOTING.md`}>troubleshooting</a>,
-      <a href={`${repo}/blob/develop/SECURITY.md`}>security</a>.
+      Details: <a href={href("/docs/architecture/")}>architecture</a>,
+      <a href={href("/docs/configuration/")}>configuration</a>,
+      <a href={href("/docs/troubleshooting/")}>troubleshooting</a>,
+      <a href={`${REPO}/blob/main/SECURITY.md`}>security</a>.
     </p>
   </section>
 </Layout>
