@@ -127,7 +127,7 @@ function Add-McpServer([string]$ConfigPath) {
     if (-not (Test-Path $ConfigPath)) { return $false }
     $backup = "$ConfigPath.ue-mcp.bak"
     Copy-Item $ConfigPath $backup -Force
-    $json = Get-Content $ConfigPath -Raw | ConvertFrom-Json
+    $json = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
     if (-not $json.mcpServers) {
         $json | Add-Member -NotePropertyName mcpServers -NotePropertyValue (@{}) -Force
     }

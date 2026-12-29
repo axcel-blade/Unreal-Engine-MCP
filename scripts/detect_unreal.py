@@ -1,15 +1,21 @@
-"""Detect installed Unreal Engine versions on Windows."""
+"""Detect installed Unreal Engine versions on Windows and macOS."""
 
 from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 
 def launcher_installs() -> list[dict]:
     builds = []
-    appdata = Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData"))
+    if sys.platform == "darwin":
+        appdata = Path.home() / "Library" / "Application Support"
+        folders = [Path("/Users/Shared/Epic Games")]
+    else:
+        appdata = Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData"))
+        folders = [Path(f"{drive}/Program Files/Epic Games") for drive in ("C:", "D:", "E:")]
     manifest = appdata / "Epic" / "UnrealEngineLauncher" / "LauncherInstalled.dat"
     if manifest.is_file():
         data = json.loads(manifest.read_text(encoding="utf-8"))
@@ -17,12 +23,8 @@ def launcher_installs() -> list[dict]:
             if "UE_" in item.get("AppName", "") or item.get("AppName", "").startswith("UE"):
                 builds.append({"name": item.get("AppName"), "path": item.get("InstallLocation")})
     # common paths
-    for drive in ["C:", "D:", "E:"]:
-        for p in (
-            Path(f"{drive}/Program Files/Epic Games").glob("UE_*")
-            if Path(f"{drive}/Program Files/Epic Games").exists()
-            else []
-        ):
+    for folder in folders:
+        for p in folder.glob("UE_*") if folder.exists() else []:
             builds.append({"name": p.name, "path": str(p)})
     # dedupe
     seen = set()

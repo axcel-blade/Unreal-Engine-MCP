@@ -31,7 +31,7 @@ jobs:
           enable-cache: true
 
       - name: Set up Python
-        run: uv python install 3.11
+        run: uv python install
 
       - name: Sync dependencies
         run: uv sync --frozen
@@ -45,6 +45,8 @@ jobs:
   test:
     name: Test (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}  # wins over .python-version
     strategy:
       fail-fast: false
       matrix:
@@ -63,6 +65,40 @@ jobs:
 
       - name: Sync dependencies
         run: uv sync --frozen
+
+      - name: Pytest
+        run: uv run pytest -q
+
+      - name: Package import smoke
+        run: uv run python -c "from mcp_server import __version__; from mcp_server.server import create_server; print(__version__); create_server()"
+
+  test-desktop:
+    name: Build & test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}  # wins over .python-version
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        python-version: ["3.11", "3.13"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Build
+        run: uv build
 
       - name: Pytest
         run: uv run pytest -q

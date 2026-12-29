@@ -21,8 +21,9 @@ fi
 
 cd "$ROOT"
 uv sync
+uv run python scripts/register_clients.py </dev/null
 
 echo "Python MCP server synced."
-echo "Plugin compile is Windows-primary. On Windows:"
+echo "Install the plugin into your project, then compile it (needs Xcode):"
 echo "  uv run python scripts/install_plugin.py --project \"/path/to/YourProject.uproject\""
 echo "Configure your MCP client to run: uv run --directory \"$ROOT\" unreal-engine-mcp"

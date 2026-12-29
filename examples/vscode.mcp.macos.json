@@ -1,11 +1,12 @@
 {
-  "mcpServers": {
+  "servers": {
     "unreal-engine-mcp": {
-      "command": "uv",
+      "type": "stdio",
+      "command": "/Users/YOU/.local/bin/uv",
       "args": [
         "run",
         "--directory",
-        "PATH_TO_UE_MCP_REPO",
+        "/Users/YOU/UE-MCP",
         "unreal-engine-mcp"
       ],
       "env": {
