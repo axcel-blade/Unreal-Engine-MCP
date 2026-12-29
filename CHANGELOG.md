@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
+### Added
+
+- The installers can uninstall: `-Uninstall` on Windows, `--uninstall` on macOS and Linux.
+
 ## [1.3.1] - 2026-12-23
 
 ### Fixed
