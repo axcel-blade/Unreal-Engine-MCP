@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-29
+
 ### Changed
 
 - The website shows the steps after installing under both Windows and macOS, each with its own command to add the plugin.
