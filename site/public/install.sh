@@ -2,12 +2,65 @@
 # UnrealEngineMCP remote installer (macOS / Linux)
 # Usage:
 #   curl -LsSf https://axcel-blade.github.io/Unreal-Engine-MCP/install.sh | sh
+#   curl -LsSf https://axcel-blade.github.io/Unreal-Engine-MCP/install.sh | sh -s -- --uninstall
 
 set -euo pipefail
 
 REPO_URL="https://github.com/axcel-blade/Unreal-Engine-MCP.git"
 BRANCH="${UE_MCP_BRANCH:-main}"
 INSTALL_DIR="${UE_MCP_HOME:-$HOME/UE-MCP}"
+
+# Says what would be lost if the clone was deleted. Empty: nothing.
+unsaved_work() {
+  if [ ! -d "$1/.git" ]; then echo "it is not a Git clone"
+  elif ! command -v git >/dev/null 2>&1; then echo "Git is not there to check it for changes"
+  elif [ -n "$(git -C "$1" status --porcelain -- . ':(exclude)uv.lock')" ]; then echo "it has changed files"
+  elif [ -n "$(git -C "$1" log --branches --not --remotes --oneline)" ]; then echo "it has commits that are not on GitHub"
+  elif [ -n "$(git -C "$1" stash list)" ]; then echo "it has stashed changes"
+  fi
+}
+
+uninstall() {
+  if ! grep -q '^name = "unreal-engine-mcp"' "$INSTALL_DIR/pyproject.toml" 2>/dev/null; then
+    echo "Unreal Engine MCP is not installed in $INSTALL_DIR. For another folder set UE_MCP_HOME. Nothing was removed." >&2
+    exit 1
+  fi
+  export PATH="$HOME/.local/bin:$PATH"
+  if ! command -v uv >/dev/null 2>&1; then
+    echo "uv is needed to uninstall: https://docs.astral.sh/uv/" >&2
+    exit 1
+  fi
+  temp="$(mktemp -d)"
+  if [ -f "$INSTALL_DIR/site/public/uninstall.py" ]; then
+    cp "$INSTALL_DIR/site/public/uninstall.py" "$temp/uninstall.py"
+  else
+    curl -LsSf "https://axcel-blade.github.io/Unreal-Engine-MCP/uninstall.py" -o "$temp/uninstall.py"
+  fi
+  # Outside the clone, so that its own Python is not used.
+  if ! (cd "$temp" && uv run --no-project python uninstall.py "$INSTALL_DIR" </dev/null); then
+    rm -rf "$temp"
+    echo "Could not remove Unreal Engine MCP from the AI clients. The folder $INSTALL_DIR was kept." >&2
+    exit 1
+  fi
+  rm -rf "$temp"
+
+  why="$(unsaved_work "$INSTALL_DIR")"
+  if [ -n "$why" ]; then
+    echo "Kept $INSTALL_DIR, because $why. Delete it yourself if you do not need it."
+  else
+    cd "$HOME"
+    rm -rf "$INSTALL_DIR"
+    echo "Removed $INSTALL_DIR"
+  fi
+  echo "Unreal Engine MCP was removed. Restart your AI clients."
+  echo "Not touched: Git, uv, Python, and the .ue-mcp.bak copies of client configs."
+  echo "The plugin stays in your Unreal projects. To remove it, delete Plugins/UnrealEngineMCP in each project."
+}
+
+if [ "${1:-}" = "--uninstall" ] || [ "${UE_MCP_UNINSTALL:-}" = "1" ]; then
+  uninstall
+  exit 0
+fi
 
 echo "UnrealEngineMCP installer"
 echo "Install dir: $INSTALL_DIR"

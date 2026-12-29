@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The installers can uninstall: `-Uninstall` on Windows, `--uninstall` on macOS and Linux.
+
 ### Fixed
 
 - The one-line install commands work again. The website moved to https://axcel-blade.github.io/Unreal-Engine-MCP/ when the repository was renamed, and the old address stopped working.
