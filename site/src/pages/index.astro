@@ -5,7 +5,8 @@ import { href, REPO } from "../lib/docs";
 const site = "https://axcel-blade.github.io/Unreal-Engine-MCP";
 const winCmd = `irm ${site}/install.ps1 | iex`;
 const unixCmd = `curl -LsSf ${site}/install.sh | sh`;
-const pluginCmd = `uv run python scripts/install_plugin.py --project "D:\\Path\\To\\YourProject.uproject"`;
+const winPlugin = `cd "$HOME\\UE-MCP"; uv run python scripts/install_plugin.py --project "D:\\Path\\To\\YourProject.uproject"`;
+const unixPlugin = `cd ~/UE-MCP && uv run python scripts/install_plugin.py --project "/Users/you/MyProject/MyProject.uproject"`;
 const winRemove = `& ([scriptblock]::Create((irm ${site}/install.ps1))) -Uninstall`;
 const macRemove = `curl -LsSf ${site}/install.sh | sh -s -- --uninstall`;
 ---
@@ -41,6 +42,18 @@ const macRemove = `curl -LsSf ${site}/install.sh | sh -s -- --uninstall`;
           <code>{winCmd}</code>
           <button class="copy" type="button" data-copy={winCmd}>Copy</button>
         </div>
+        <h4>After install</h4>
+        <ol class="steps">
+          <li>Open a new PowerShell window and add the editor plugin to your project. Use the path of your own project:
+            <div class="cmd">
+              <code>{winPlugin}</code>
+              <button class="copy" type="button" data-copy={winPlugin}>Copy</button>
+            </div></li>
+          <li>Open the project, enable <strong>UnrealEngineMCP</strong> and <strong>Editor Scripting Utilities</strong>, then compile and restart the editor.</li>
+          <li>Check that the Output Log says the bridge is listening on <code>127.0.0.1:55557</code>.</li>
+          <li>Fully quit and reopen your AI client.</li>
+          <li>Ask: <em>"Check the Unreal Engine connection, then list the actors in the open level."</em></li>
+        </ol>
       </div>
       <div class="card">
         <h3>macOS / Linux</h3>
@@ -54,6 +67,18 @@ const macRemove = `curl -LsSf ${site}/install.sh | sh -s -- --uninstall`;
           <code>{unixCmd}</code>
           <button class="copy" type="button" data-copy={unixCmd}>Copy</button>
         </div>
+        <h4>After install</h4>
+        <ol class="steps">
+          <li>Open a new Terminal window and add the editor plugin to your project. Use the path of your own project:
+            <div class="cmd">
+              <code>{unixPlugin}</code>
+              <button class="copy" type="button" data-copy={unixPlugin}>Copy</button>
+            </div></li>
+          <li>Open the project, enable <strong>UnrealEngineMCP</strong> and <strong>Editor Scripting Utilities</strong>, then compile and restart the editor.</li>
+          <li>Check that the Output Log says the bridge is listening on <code>127.0.0.1:55557</code>.</li>
+          <li>Fully quit and reopen your AI client.</li>
+          <li>Ask: <em>"Check the Unreal Engine connection, then list the actors in the open level."</em></li>
+        </ol>
       </div>
     </div>
     <p class="note">
@@ -61,21 +86,6 @@ const macRemove = `curl -LsSf ${site}/install.sh | sh -s -- --uninstall`;
       <a href={href("/install.sh")}>install.sh</a>.
       <a href={href("/docs/installation/")}>Details</a>.
     </p>
-    <div class="card" style="margin-top: 14px;">
-      <h3>After install</h3>
-      <ol class="steps">
-        <li>
-          Add the editor plugin to your project from the clone. On macOS use your own path, such as <code>/Users/you/MyProject/MyProject.uproject</code>:
-          <div class="cmd">
-            <code>{pluginCmd}</code>
-            <button class="copy" type="button" data-copy={pluginCmd}>Copy</button>
-          </div>
-        </li>
-        <li>Open the project → enable <strong>UnrealEngineMCP</strong> and <strong>Editor Scripting Utilities</strong> → compile / restart.</li>
-        <li>Check the Output Log for the bridge listening on <code>127.0.0.1:55557</code>.</li>
-        <li>Fully quit and reopen your MCP client.</li>
-      </ol>
-    </div>
   </section>
 
   <section class="section" id="uninstall" aria-labelledby="uninstall-h">
