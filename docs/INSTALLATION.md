@@ -193,10 +193,10 @@ docker compose -f docker-compose.dev.yml up --build
 # http://localhost:4321/
 ```
 
-Build args (optional):
+Build args (optional), from the repository folder:
 
 ```bash
-docker build \
+docker build -f site/Dockerfile \
   --build-arg ASTRO_SITE=https://axcel-blade.github.io \
   --build-arg ASTRO_BASE=/Unreal-Engine-MCP \
   -t unreal-engine-mcp-site \

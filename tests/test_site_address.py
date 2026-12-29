@@ -15,7 +15,7 @@ def read(path: str) -> str:
 
 
 def site_base() -> str:
-    match = re.search(r'ASTRO_BASE \|\| "(/[^"]+)"', read("site/astro.config.mjs"))
+    match = re.search(r'ASTRO_BASE (?:\|\||\?\?) "(/[^"]+)"', read("site/astro.config.mjs"))
     assert match
     return match[1]
 
