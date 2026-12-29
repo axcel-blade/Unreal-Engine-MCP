@@ -2,8 +2,19 @@
 # Installs uv if needed, syncs the project, and optional MCP client config.
 # Save this file as UTF-8 without BOM. A BOM breaks Windows PowerShell 5.1 parsers.
 
+param(
+    # Remove Unreal Engine MCP from the AI clients. This folder stays.
+    [switch]$Uninstall
+)
 $ErrorActionPreference = "Stop"
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
+
+if ($Uninstall) {
+    uv run --no-project python (Join-Path $RepoRoot "site\public\uninstall.py") "$RepoRoot"
+    if ($LASTEXITCODE -ne 0) { throw "Uninstall failed (exit code $LASTEXITCODE)." }
+    Write-Host "Done. Restart your AI clients. To finish, delete $RepoRoot."
+    return
+}
 
 Write-Host "UnrealEngineMCP installer for Windows" -ForegroundColor Cyan
 

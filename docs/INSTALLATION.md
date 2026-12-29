@@ -127,9 +127,33 @@ More samples: [config/mcp_clients/](../config/mcp_clients/). Fully quit and reop
 
 ## Uninstall
 
+Quit your AI clients first.
+
+**Windows (PowerShell):**
+
+```powershell
+& ([scriptblock]::Create((irm https://axcel-blade.github.io/Unreal-Engine-MCP/install.ps1))) -Uninstall
+```
+
+**macOS / Linux:**
+
+```bash
+curl -LsSf https://axcel-blade.github.io/Unreal-Engine-MCP/install.sh | sh -s -- --uninstall
+```
+
+This removes the `unreal-engine-mcp` entries from your AI clients and the install folder. For a custom folder, set `UE_MCP_HOME` first. The
+folder stays if it has changed files, stashes or commits that are not on GitHub. Client entries that start another copy of the server
+stay too, and so do Git, uv, Python, Node.js and pnpm.
+
+From a local clone, run its installer with `-Uninstall` (macOS and Linux: `--uninstall`). It keeps the clone.
+
+The plugin stays in your Unreal projects. Remove it from each one:
+
 ```powershell
 uv run python scripts/uninstall.py --project "D:\Games\MyProject\MyProject.uproject"
 ```
+
+Do this before you uninstall, or delete the project's `Plugins/UnrealEngineMCP` folder yourself.
 
 ## Enabling GitHub Pages (maintainers)
 
