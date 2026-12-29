@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The macOS and Linux installers add the server to Cursor and Claude Desktop, like the Windows installers.
+- `scripts/detect_unreal.py` and `scripts/build_plugin.py` work on macOS. They are not tested with Unreal Engine there.
+- Example client configs for Claude Desktop, Cursor and VS Code, for Windows and macOS (`examples/`), and `docs/CLIENTS.md`.
+- `docs/LIMITATIONS.md` and `docs/TEST_REPORT.md`. They say that macOS is not tested in Unreal Engine.
+- CI runs the tests and the installers on Windows and macOS.
+
+### Fixed
+
+- Windows: the server did not start when the path of its folder had a non-English letter, such as a user folder named `Müller`. The project now uses Python 3.13.
+- Windows: the installers damaged non-English letters in the client configs they changed.
+
 ## [1.4.0] - 2026-12-29
 
 ### Added

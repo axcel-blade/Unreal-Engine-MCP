@@ -6,7 +6,7 @@
 - Git
 - Python 3.11+ (uv can install/manage it)
 - Unreal Engine 5.3+ with **Editor Scripting Utilities**
-- Windows 10/11 (primary) for Editor plugin compile; Visual Studio 2022 or Rider
+- To compile the plugin: Visual Studio 2022 or Rider on Windows 10/11, or Xcode on macOS (not tested, see [TEST_REPORT.md](TEST_REPORT.md))
 
 Do **not** use `pip install` for this project. Use `uv sync` / `uv run`.
 
@@ -55,7 +55,7 @@ chmod +x installers/linux/install.sh installers/macos/install.sh
 ./installers/linux/install.sh   # or macos
 ```
 
-These sync the Python MCP server. Plugin compile is Windows-primary.
+These sync the Python MCP server and update the Cursor and Claude Desktop config when those files already exist.
 
 Manual:
 
@@ -64,7 +64,9 @@ uv sync
 uv run python scripts/install_plugin.py --project "/path/to/YourProject.uproject"
 ```
 
-## Automated helper (Windows)
+## Automated helper
+
+On macOS use your own path, such as `/Users/you/MyProject/MyProject.uproject`.
 
 ```powershell
 uv sync
@@ -77,7 +79,7 @@ uv run python scripts/test_connection.py
 `install.py` will:
 
 1. Run `uv sync` for Python dependencies
-2. Detect Unreal installations (registry / Epic Launcher paths)
+2. Detect Unreal installations (Epic Launcher paths on Windows and macOS)
 3. Copy the plugin into the project `Plugins/` folder (with backup if present)
 4. Write MCP client config snippets that launch via `uv run`
 5. Prompt you to smoke-test once the Editor bridge is running
@@ -85,7 +87,7 @@ uv run python scripts/test_connection.py
 ## Manual plugin install
 
 1. Copy `UnrealEngineMCP/` → `<Project>/Plugins/UnrealEngineMCP/`
-2. Right-click `.uproject` → Generate Visual Studio project files
+2. Generate project files: right-click the `.uproject` → Generate Visual Studio project files on Windows, or Services → Generate Xcode Project on macOS
 3. Build the Editor target
 4. Enable **Unreal Engine MCP** (+ Editor Scripting Utilities) and restart
 5. Confirm Output Log: bridge listening on `127.0.0.1:55557`
@@ -123,7 +125,7 @@ Example:
 }
 ```
 
-More samples: [config/mcp_clients/](../config/mcp_clients/). Fully quit and reopen the client after editing MCP config.
+Files for Windows and macOS: [CLIENTS.md](CLIENTS.md). Fully quit and reopen the client after editing MCP config.
 
 ## Uninstall
 

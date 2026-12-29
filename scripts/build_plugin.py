@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import sys
 from pathlib import Path
+
+RUN_UAT = "RunUAT.bat" if sys.platform == "win32" else "RunUAT.sh"
 
 
 def main():
@@ -14,7 +17,7 @@ def main():
     )
     ap.add_argument("--output", default=str(Path("Build/UnrealEngineMCPPlugin")))
     args = ap.parse_args()
-    uat = Path(args.engine) / "Engine" / "Build" / "BatchFiles" / "RunUAT.bat"
+    uat = Path(args.engine) / "Engine" / "Build" / "BatchFiles" / RUN_UAT
     plugin = Path(__file__).resolve().parents[1] / "UnrealEngineMCP" / "UnrealEngineMCP.uplugin"
     if not uat.is_file():
         raise SystemExit(f"RunUAT not found: {uat}")
